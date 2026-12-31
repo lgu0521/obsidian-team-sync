@@ -1,6 +1,8 @@
 # ☁️ Team Sync · 팀 문서함
 
-**Obsidian에서 문서를 쓰면 GitHub에 자동으로 공유됩니다. 같은 문장에서 충돌이 나면 그 문서만 기다립니다.**
+**기획 문서의 버전 1, 버전 2를 파일로 쌓지 않고, Git 이력에서 이전 내용을 찾아 비교하고 복원합니다.**
+
+Team Sync brings Git version history into Obsidian for teams managing planning documents. Keep the working document clean while Git records its revisions. The plugin also syncs a shared vault through GitHub.
 
 A macOS plugin for small teams sharing an Obsidian vault through GitHub. The interface is in Korean.
 
@@ -8,9 +10,19 @@ A macOS plugin for small teams sharing an Obsidian vault through GitHub. The int
 
 > **v0.1.1 · macOS 시험판** — 자동 공유는 기본적으로 꺼져 있습니다. 켜면 기존 변경과 파일 삭제도 공유합니다. 먼저 별도 테스트 저장소에서 사용하세요.
 
-## 왜 만들었나요?
+## 출발점
 
-네 명이 한 보관함에서 문서를 작성하면서 매번 Git 명령을 익혀야 했습니다. 특히 두 사람이 같은 줄을 고치면, 한 문서의 충돌 때문에 다른 작업까지 멈추는 문제가 있었습니다. 팀 문서함은 작성자가 어떤 내용을 남길지 Obsidian 안에서 직접 결정할 수 있도록 만들었습니다.
+기획 업무에서는 문서가 버전 1, 버전 2로 발전합니다. 예전 파일을 계속 쌓으면 보관함이 레거시 문서로 불어나고, 최신본만 남기면 이전 결정과 문안을 다시 찾아보기 어렵습니다.
+
+이 프로젝트는 **기획 문서에도 Git의 버전 추적을 적용하면 어떨까**라는 질문에서 시작했습니다. Git은 파일 복사본을 계속 만드는 대신 변경 이력을 기록합니다. 필요할 때 특정 문서의 과거 내용을 비교하고 복원할 수 있습니다. 팀 문서함은 그 흐름을 Obsidian 안에서 쉽게 쓰도록 만든 macOS 플러그인입니다.
+
+제가 직접 겪은 문서 관리 문제를 바탕으로, 비개발자도 Git 명령 없이 이전 버전을 찾아볼 수 있는 경험을 만들고 있습니다.
+
+## 제품 원칙
+
+- 최신 문서는 하나로 유지하고, 과거 버전은 Git 이력에서 확인합니다.
+- 문서 변경 이력을 Obsidian 안에서 보고 복원합니다.
+- 공유 보관함에서는 충돌한 문서만 사용자 확인을 받고 나머지 파일은 계속 동기화합니다.
 
 ## 두 사람이 같은 회의록을 수정한다면
 
@@ -56,4 +68,8 @@ macOS에서 Node.js 22와 Git을 설치하고 `node test.js`를 실행하세요.
 
 Download the release ZIP and place the extracted `team-sync` folder under `.obsidian/plugins/` in a trusted test vault. Enable **팀 문서함** in Community plugins. Use the command palette to open **팀 문서함 열기**. Review the destination before clicking **자동 공유 시작**. This publishes existing changes and deletions to GitHub. Use a separate backup and only one sync tool per vault.
 
-Created by [@lgu0521](https://github.com/lgu0521) · [MIT](LICENSE)
+## 제작자
+
+**가은 (Gaeun)** · 제품 아이디어, 문제 정의, 설계 및 구현
+
+GitHub [@lgu0521](https://github.com/lgu0521) · [MIT License](LICENSE)
